@@ -1,4 +1,4 @@
-# XStudentEntryForm
+# XStudentEntry
 
 React + Vite app where a teacher adds students (name, age, grade) and reviews the list.
 
