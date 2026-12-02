@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-const GRADES = ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12']
+// Option values are plain numbers ("1"-"12"); the list shows them as "Class N".
+const GRADES = Array.from({ length: 12 }, (_, i) => String(i + 1))
 
 export default function StudentForm({ onAdd }) {
   const [name, setName] = useState('')
@@ -32,7 +33,7 @@ export default function StudentForm({ onAdd }) {
         <input
           type="text"
           name="name"
-          placeholder="Enter name"
+          placeholder="e.g. MS Dhoni"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -44,7 +45,7 @@ export default function StudentForm({ onAdd }) {
           type="number"
           name="age"
           min="1"
-          placeholder="Enter age"
+          placeholder="e.g. 14"
           value={age}
           onChange={(e) => setAge(e.target.value)}
         />
@@ -56,7 +57,7 @@ export default function StudentForm({ onAdd }) {
           <option value="">Select grade</option>
           {GRADES.map((g) => (
             <option key={g} value={g}>
-              {g}
+              Class {g}
             </option>
           ))}
         </select>

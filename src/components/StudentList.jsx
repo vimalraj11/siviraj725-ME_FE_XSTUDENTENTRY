@@ -8,7 +8,7 @@ export default function StudentList({ students, onRemove }) {
           <div className="student-info">
             <span className="student-name">{s.name}</span>
             <span className="muted">
-              Age: {s.age} | {s.grade}
+              Age: {s.age} | Class {s.grade}
             </span>
           </div>
           <button type="button" className="btn btn-ghost" onClick={() => onRemove(s.id)}>
